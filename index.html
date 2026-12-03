@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenal FC | Victoria Concordia Crescit</title>
+    <!-- Google Fonts: Prompt & Oswald for Modern Sports Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        arsenal: {
+                            red: '#EF0107',
+                            crimson: '#DB0007',
+                            darkRed: '#9C0003',
+                            navy: '#063672',
+                            deepNavy: '#031D3E',
+                            gold: '#9C824A',
+                            lightGold: '#C5A866',
+                            slate: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        display: ['Oswald', 'Prompt', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS Variables & Utility Styles */
+        :root {
+            --arsenal-red: #EF0107;
+            --arsenal-dark-red: #9C0003;
+            --arsenal-navy: #063672;
+            --arsenal-gold: #9C824A;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #031D3E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #EF0107;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9C0003;
+        }
+
+        /* Hero Gradient & Pattern */
+        .hero-bg {
+            background: radial-gradient(circle at 80% 20%, rgba(239, 1, 7, 0.45) 0%, transparent 50%),
+                        linear-gradient(135deg, #031D3E 0%, #063672 45%, #9C0003 100%);
+            position: relative;
+        }
+
+        .hero-grid-overlay {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Navigation Active State */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background-color: #EF0107;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .nav-link.active {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Player Card Hover Effects */
+        .player-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+        }
+        .player-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(6, 54, 114, 0.15), 0 8px 10px -6px rgba(239, 1, 7, 0.1);
+        }
+        .player-card:hover .player-number {
+            color: rgba(239, 1, 7, 0.22);
+            transform: scale(1.08);
+        }
+
+        /* Gold Shimmer Effect for Trophies */
+        .gold-border-glow {
+            border: 1px solid rgba(156, 130, 74, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(156, 130, 74, 0.2);
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.95) translateY(15px);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.open .modal-content {
+            transform: scale(1) translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-arsenal-red selection:text-white">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-arsenal-deepNavy/95 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Crest -->
+                <a href="#home" class="flex items-center space-x-3 group focus:outline-none">
+                    <!-- Custom Vector Arsenal-Inspired Crest -->
+                    <div class="w-11 h-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                        <svg viewBox="0 0 100 115" class="w-full h-full drop-shadow-md">
+                            <!-- Outer Gold Shield -->
+                            <path d="M50 3 L95 18 V58 C95 88 50 112 50 112 C50 112 5 88 5 58 V18 L50 3 Z" fill="#9C824A"/>
+                            <!-- Inner Red & Navy Shield -->
+                            <path d="M50 8 L90 21 V57 C90 83 50 106 50 106 C50 106 10 83 10 57 V21 L50 8 Z" fill="#EF0107"/>
+                            <!-- Navy Right Accent -->
+                            <path d="M50 8 L90 21 V57 C90 83 50 106 50 106 V8 Z" fill="#9C0003"/>
+                            <!-- Top Navy Banner -->
+                            <path d="M16 26 L50 15 L84 26 V39 H16 V26 Z" fill="#063672"/>
+                            <text x="50" y="34" font-family="Oswald, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.5">ARSENAL</text>
+                            <!-- Iconic Cannon Silhouette -->
+                            <g fill="#9C824A" stroke="#FFFFFF" stroke-width="1.2">
+                                <!-- Barrel -->
+                                <rect x="24" y="54" width="48" height="10" rx="4" transform="rotate(-6 48 59)"/>
+                                <circle cx="23" cy="61" r="4"/>
+                                <!-- Carriage -->
+                                <path d="M44 63 L68 74 L62 79 L38 66 Z"/>
+                                <!-- Wheel -->
+                                <circle cx="48" cy="70" r="11" fill="#063672" stroke="#9C824A" stroke-width="3"/>
+                                <circle cx="48" cy="70" r="3" fill="#FFFFFF"/>
+                            </g>
+                            <!-- Year 1886 -->
+                            <text x="50" y="95" font-family="Oswald, sans-serif" font-weight="600" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">1886</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl font-bold tracking-wider text-white block leading-none">ARSENAL <span class="text-arsenal-red">FC</span></span>
+                        <span class="text-[10px] tracking-[0.2em] text-arsenal-lightGold uppercase font-medium">The Gunners</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#home" class="nav-link active text-sm text-slate-300 hover:text-white py-1" data-section="home">หน้าแรก</a>
+                    <a href="#history" class="nav-link text-sm text-slate-300 hover:text-white py-1" data-section="history">ประวัติสโมสร</a>
+                    <a href="#squad" class="nav-link text-sm text-slate-300 hover:text-white py-1" data-section="squad">ขุมกำลังนักเตะ</a>
+                    <a href="#fixtures" class="nav-link text-sm text-slate-300 hover:text-white py-1" data-section="fixtures">โปรแกรม & ผลแข่ง</a>
+                    <a href="#honours" class="nav-link text-sm text-slate-300 hover:text-white py-1" data-section="honours">เกียรติประวัติ</a>
+                    <a href="#stadium" class="nav-link text-sm text-slate-300 hover:text-white py-1" data-section="stadium">สนามเอมิเรตส์</a>
+                </nav>
+
+                <!-- Action CTA & Mobile Toggle -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openTourModal()" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-arsenal-red hover:bg-arsenal-crimson text-white text-xs font-semibold tracking-wide transition shadow-lg shadow-arsenal-red/30">
+                        <i class="fa-solid fa-ticket mr-2"></i> จองทัวร์สนาม
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="lg:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-arsenal-red transition">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-arsenal-deepNavy border-t border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-white bg-arsenal-red/20 font-medium">หน้าแรก (Home)</a>
+            <a href="#history" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">ประวัติสโมสร (History)</a>
+            <a href="#squad" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">ขุมกำลังนักเตะ (Squad)</a>
+            <a href="#fixtures" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">โปรแกรมและผลการแข่งขัน (Fixtures)</a>
+            <a href="#honours" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">เกียรติประวัติ (Honours)</a>
+            <a href="#stadium" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">สนามเอมิเรตส์ (Emirates Stadium)</a>
+            <div class="pt-2">
+                <button onclick="openTourModal(); toggleMobileMenu();" class="w-full py-3 rounded-xl bg-arsenal-red text-white font-semibold text-sm shadow-lg">
+                    <i class="fa-solid fa-ticket mr-2"></i> จองทัวร์สนามเอมิเรตส์
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION (หน้าแรก) ==================== -->
+    <section id="home" class="hero-bg pt-28 pb-20 lg:pt-36 lg:pb-28 text-white overflow-hidden">
+        <div class="hero-grid-overlay absolute inset-0 pointer-events-none"></div>
+        
+        <!-- Decorative Giant Watermark -->
+        <div class="absolute -right-16 top-24 font-display text-[180px] lg:text-[280px] font-bold text-white/[0.03] select-none pointer-events-none leading-none">
+            1886
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 border border-arsenal-gold/50 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-arsenal-red animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-medium tracking-wider text-arsenal-lightGold uppercase">North London Forever • Est. 1886</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight uppercase leading-[1.08]">
+                        VICTORIA <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-arsenal-lightGold">CONCORDIA</span> <br>
+                        <span class="text-arsenal-red drop-shadow-[0_2px_15px_rgba(239,1,7,0.5)]">CRESCIT</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        <strong class="text-white font-semibold">“ชัยชนะเกิดจากความสามัคคี”</strong> — สัมผัสจิตวิญญาณแห่งทัพปืนใหญ่ สโมสรฟุตบอลระดับตำนานจากลอนดอนเหนือ เจ้าของสถิติแชมป์เอฟเอ คัพ สูงสุดตลอดกาล 14 สมัย และตำนานแชมป์พรีเมียร์ลีกไร้พ่าย
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#squad" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-arsenal-red hover:bg-arsenal-crimson text-white font-semibold text-base transition-all shadow-xl shadow-arsenal-red/30 flex items-center justify-center group">
+                            <span>สำรวจขุมกำลังนักเตะ</span>
+                            <i class="fa-solid fa-arrow-right ml-2.5 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                        <a href="#fixtures" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-base backdrop-blur-sm transition-all flex items-center justify-center">
+                            <i class="fa-regular fa-calendar-check mr-2.5 text-arsenal-lightGold"></i>
+                            <span>โปรแกรม & ผลการแข่งขัน</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Key Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">13</div>
+                            <div class="text-xs text-slate-300">แชมป์ลีกสูงสุด</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-arsenal-lightGold">14</div>
+                            <div class="text-xs text-slate-300">แชมป์เอฟเอ คัพ (สูงสุด)</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">49</div>
+                            <div class="text-xs text-slate-300">นัดไร้พ่ายประวัติศาสตร์</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Feature Card (Next Match Highlight) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-arsenal-deepNavy/80 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-arsenal-red/20 rounded-full blur-2xl"></div>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-arsenal-red text-white text-xs font-bold uppercase tracking-wider">Next Match</span>
+                            <span class="text-xs text-slate-300 font-medium"><i class="fa-solid fa-trophy text-arsenal-lightGold mr-1"></i> Premier League</span>
+                        </div>
+
+                        <!-- Matchup Display -->
+                        <div class="flex items-center justify-between my-6 text-center">
+                            <div class="flex-1">
+                                <div class="w-16 h-16 mx-auto rounded-2xl bg-arsenal-red/20 border border-arsenal-red/40 flex items-center justify-center mb-2">
+                                    <i class="fa-solid fa-shield-halved text-3xl text-arsenal-red"></i>
+                                </div>
+                                <div class="font-display text-lg font-bold tracking-wide">ARSENAL</div>
+                                <div class="text-xs text-slate-400">เจ้าบ้าน (H)</div>
+                            </div>
+
+                            <div class="px-4">
+                                <div class="font-display text-2xl font-bold text-arsenal-lightGold">VS</div>
+                                <div class="text-xs text-slate-300 mt-1 bg-white/10 px-2.5 py-1 rounded-md">23:30 น.</div>
+                            </div>
+
+                            <div class="flex-1">
+                                <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mb-2">
+                                    <i class="fa-solid fa-shield text-3xl text-sky-400"></i>
+                                </div>
+                                <div class="font-display text-lg font-bold tracking-wide">MAN CITY</div>
+                                <div class="text-xs text-slate-400">ทีมเยือน (A)</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 rounded-2xl p-4 space-y-2 text-xs text-slate-300 border border-white/5">
+                            <div class="flex justify-between">
+                                <span><i class="fa-regular fa-calendar mr-2 text-arsenal-red"></i>วันแข่งขัน:</span>
+                                <span class="text-white font-medium">วันอาทิตย์ที่ 22 พฤศจิกายน 2026</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span><i class="fa-solid fa-location-dot mr-2 text-arsenal-red"></i>สนามแข่งขัน:</span>
+                                <span class="text-white font-medium">Emirates Stadium, London</span>
+                            </div>
+                        </div>
+
+                        <a href="#fixtures" class="mt-5 w-full py-3 rounded-xl bg-white text-arsenal-deepNavy hover:bg-slate-100 font-semibold text-sm transition flex items-center justify-center">
+                            ดูตารางแข่งขันทั้งหมด
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. CLUB HISTORY (ประวัติสโมสร) ==================== -->
+    <section id="history" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-arsenal-red font-bold text-xs uppercase tracking-[0.2em]">Our Heritage</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-arsenal-deepNavy mt-2 uppercase">ประวัติศาสตร์แห่งทัพปืนใหญ่</h2>
+                <div class="w-20 h-1.5 bg-arsenal-red mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-600 mt-4 text-sm sm:text-base">
+                    จากกลุ่มคนงานโรงงานผลิตอาวุธในย่านวูลวิช สู่หนึ่งในสโมสรฟุตบอลที่ยิ่งใหญ่และมีสไตล์การเล่นที่งดงามที่สุดในโลก
+                </p>
+            </div>
+
+            <!-- Interactive Era Timeline Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Era 1 -->
+                <div class="group bg-slate-50 hover:bg-arsenal-deepNavy rounded-3xl p-7 border border-slate-200/80 transition-all duration-300 hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="font-display text-3xl font-bold text-arsenal-red">1886</span>
+                        <span class="w-10 h-10 rounded-xl bg-arsenal-red/10 group-hover:bg-arsenal-red text-arsenal-red group-hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-industry"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-arsenal-deepNavy group-hover:text-white mb-2 transition">กำเนิด Dial Square</h3>
+                    <p class="text-sm text-slate-600 group-hover:text-slate-300 leading-relaxed transition">
+                        ก่อตั้งขึ้นโดยคนงานโรงงานสรรพาวุธ Royal Arsenal ในย่านวูลวิช ก่อนเปลี่ยนชื่อเป็น Royal Arsenal และย้ายสู่สนามไฮบิวรี (Highbury) ทางตอนเหนือของลอนดอนในปี 1913
+                    </p>
+                </div>
+
+                <!-- Era 2 -->
+                <div class="group bg-slate-50 hover:bg-arsenal-deepNavy rounded-3xl p-7 border border-slate-200/80 transition-all duration-300 hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="font-display text-3xl font-bold text-arsenal-red">1930s</span>
+                        <span class="w-10 h-10 rounded-xl bg-arsenal-red/10 group-hover:bg-arsenal-red text-arsenal-red group-hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-chess-knight"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-arsenal-deepNavy group-hover:text-white mb-2 transition">ยุคปฏิวัติของ แชปแมน</h3>
+                    <p class="text-sm text-slate-600 group-hover:text-slate-300 leading-relaxed transition">
+                        เฮอร์เบิร์ต แชปแมน ปฏิวัติวงการฟุตบอลด้วยระบบ WM, การติดหมายเลขเสื้อ และดีไซน์เสื้อตัวแดงแขนขาวอันเป็นเอกลักษณ์ พร้อมพาสโมสรคว้าแชมป์ลีกยุคแรกอย่างยิ่งใหญ่
+                    </p>
+                </div>
+
+                <!-- Era 3 -->
+                <div class="group bg-slate-50 hover:bg-arsenal-deepNavy rounded-3xl p-7 border border-arsenal-gold/50 transition-all duration-300 hover:shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-arsenal-gold text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl uppercase">Golden Era</div>
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="font-display text-3xl font-bold text-arsenal-gold">2003/04</span>
+                        <span class="w-10 h-10 rounded-xl bg-arsenal-gold/15 group-hover:bg-arsenal-gold text-arsenal-gold group-hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-crown"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-arsenal-deepNavy group-hover:text-white mb-2 transition">ตำนานไร้พ่าย The Invincibles</h3>
+                    <p class="text-sm text-slate-600 group-hover:text-slate-300 leading-relaxed transition">
+                        ภายใต้การคุมทีมของ อาร์แซน เวนเกอร์ อาร์เซนอลสร้างประวัติศาสตร์คว้าแชมป์พรีเมียร์ลีกโดยไม่แพ้ใครตลอด 38 นัด และสร้างสถิติไร้พ่าย 49 นัดติดต่อกัน พร้อมถ้วยทองคำหนึ่งเดียว
+                    </p>
+                </div>
+
+                <!-- Era 4 -->
+                <div class="group bg-slate-50 hover:bg-arsenal-deepNavy rounded-3xl p-7 border border-slate-200/80 transition-all duration-300 hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="font-display text-3xl font-bold text-arsenal-red">ปัจจุบัน</span>
+                        <span class="w-10 h-10 rounded-xl bg-arsenal-red/10 group-hover:bg-arsenal-red text-arsenal-red group-hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-arsenal-deepNavy group-hover:text-white mb-2 transition">ยุคสมัยใหม่ของ อาร์เตต้า</h3>
+                    <p class="text-sm text-slate-600 group-hover:text-slate-300 leading-relaxed transition">
+                        อดีตกัปตันทีม มิเกล อาร์เตต้า ปลุกจิตวิญญาณปืนใหญ่ยุคใหม่ด้วยขุมกำลังสายเลือดหนุ่มระดับโลก กลับมาท้าชิงบัลลังก์แชมป์พรีเมียร์ลีกและยูฟ่า แชมเปียนส์ลีก อย่างเต็มภาคภูมิ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. FIRST TEAM SQUAD (ขุมกำลังนักเตะ) ==================== -->
+    <section id="squad" class="py-20 lg:py-28 bg-slate-100 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Filter Controls -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-arsenal-red font-bold text-xs uppercase tracking-[0.2em]">First Team</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-arsenal-deepNavy mt-2 uppercase">ขุมกำลังนักเตะชุดใหญ่</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">คลิกที่การ์ดนักเตะเพื่อดูข้อมูลสถิติและประวัติเชิงลึก</p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div id="squad-filters" class="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
+                    <button data-filter="ALL" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-arsenal-red text-white transition">
+                        ทั้งหมด (All)
+                    </button>
+                    <button data-filter="GK" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                        ผู้รักษาประตู (GK)
+                    </button>
+                    <button data-filter="DEF" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                        กองหลัง (DEF)
+                    </button>
+                    <button data-filter="MID" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                        กองกลาง (MID)
+                    </button>
+                    <button data-filter="FWD" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                        กองหน้า (FWD)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Players Grid Container (Populated by JavaScript) -->
+            <div id="players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Player cards will be dynamically rendered here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. FIXTURES & RESULTS (โปรแกรมและผลการแข่งขัน) ==================== -->
+    <section id="fixtures" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-arsenal-red font-bold text-xs uppercase tracking-[0.2em]">Match Center</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-arsenal-deepNavy mt-2 uppercase">โปรแกรมและผลการแข่งขัน</h2>
+                
+                <!-- Interactive Toggle Tabs -->
+                <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl mt-6 border border-slate-200">
+                    <button id="tab-upcoming" onclick="switchMatchTab('upcoming')" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-arsenal-navy text-white shadow transition">
+                        <i class="fa-regular fa-calendar mr-2"></i>โปรแกรมถัดไป
+                    </button>
+                    <button id="tab-results" onclick="switchMatchTab('results')" class="px-6 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-arsenal-deepNavy transition">
+                        <i class="fa-solid fa-square-poll-vertical mr-2"></i>ผลการแข่งขันล่าสุด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Match List Container -->
+            <div id="matches-container" class="space-y-4">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. HONOURS & TROPHIES (เกียรติประวัติ) ==================== -->
+    <section id="honours" class="py-20 lg:py-28 bg-arsenal-deepNavy text-white relative overflow-hidden">
+        <!-- Ambient Background Glow -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-arsenal-red/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-arsenal-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-arsenal-lightGold font-bold text-xs uppercase tracking-[0.2em]">Cabinet of Champions</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2 uppercase">เกียรติประวัติและถ้วยรางวัล</h2>
+                <div class="w-20 h-1.5 bg-arsenal-gold mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-300 mt-4 text-sm sm:text-base">
+                    ความสำเร็จระดับตำนานที่จารึกไว้ในหน้าประวัติศาสตร์ฟุตบอลอังกฤษและยุโรป
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Trophy 1 -->
+                <div class="bg-white/5 backdrop-blur-md rounded-3xl p-8 text-center gold-border-glow hover:bg-white/10 transition group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-arsenal-gold to-yellow-700 flex items-center justify-center text-white text-2xl shadow-lg mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="font-display text-5xl font-bold text-white mb-1">13</div>
+                    <div class="text-arsenal-lightGold font-semibold text-base mb-2">แชมป์ลีกสูงสุดอังกฤษ</div>
+                    <p class="text-xs text-slate-400">First Division & Premier League<br>(รวมแชมป์ไร้พ่าย 2003/04)</p>
+                </div>
+
+                <!-- Trophy 2 -->
+                <div class="bg-gradient-to-b from-arsenal-red/25 to-white/5 backdrop-blur-md rounded-3xl p-8 text-center border border-arsenal-red/50 hover:border-arsenal-red transition group relative">
+                    <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-arsenal-red text-[10px] font-bold uppercase">All-Time Record</span>
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-arsenal-red to-arsenal-darkRed flex items-center justify-center text-white text-2xl shadow-lg mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div class="font-display text-5xl font-bold text-white mb-1">14</div>
+                    <div class="text-white font-semibold text-base mb-2">แชมป์เอฟเอ คัพ (FA Cup)</div>
+                    <p class="text-xs text-slate-300">ครองสถิติคว้าแชมป์รายการนี้<br>มากที่สุดในประวัติศาสตร์</p>
+                </div>
+
+                <!-- Trophy 3 -->
+                <div class="bg-white/5 backdrop-blur-md rounded-3xl p-8 text-center gold-border-glow hover:bg-white/10 transition group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-arsenal-gold to-yellow-700 flex items-center justify-center text-white text-2xl shadow-lg mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="font-display text-5xl font-bold text-white mb-1">17</div>
+                    <div class="text-arsenal-lightGold font-semibold text-base mb-2">เอฟเอ คอมมิวนิตี้ ชิลด์</div>
+                    <p class="text-xs text-slate-400">FA Community Shield<br>แชมป์เปิดฤดูกาลฟุตบอลอังกฤษ</p>
+                </div>
+
+                <!-- Trophy 4 -->
+                <div class="bg-white/5 backdrop-blur-md rounded-3xl p-8 text-center gold-border-glow hover:bg-white/10 transition group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-arsenal-navy to-blue-900 border border-arsenal-gold/40 flex items-center justify-center text-arsenal-lightGold text-2xl shadow-lg mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-globe-europe"></i>
+                    </div>
+                    <div class="font-display text-5xl font-bold text-white mb-1">2</div>
+                    <div class="text-arsenal-lightGold font-semibold text-base mb-2">แชมป์ยุโรป & ลีกคัพ</div>
+                    <p class="text-xs text-slate-400">European Cup Winners' Cup (1994)<br>& Football League Cup (2 สมัย)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. EMIRATES STADIUM (สนามเอมิเรตส์) ==================== -->
+    <section id="stadium" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2rem] shadow-xl border border-slate-200/80 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Stadium Visual Illustration / Architectural Graphic -->
+                    <div class="lg:col-span-6 bg-gradient-to-br from-arsenal-navy via-arsenal-deepNavy to-arsenal-darkRed p-8 sm:p-12 text-white flex flex-col justify-between relative overflow-hidden">
+                        <div class="relative z-10">
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-arsenal-lightGold text-xs font-semibold tracking-wider uppercase mb-4">
+                                Home of The Gunners
+                            </span>
+                            <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase leading-tight">
+                                EMIRATES <br>STADIUM
+                            </h2>
+                            <p class="text-slate-300 text-sm mt-3 max-w-md">
+                                สนามเหย้าอันโอ่อ่าและทันสมัยใจกลางย่านฮอลโลเวย์ ลอนดอนเหนือ ออกแบบเพื่อมอบมุมมองการรับชมที่ดีที่สุดในทุกที่นั่ง
+                            </p>
+                        </div>
+
+                        <!-- Architectural Stadium SVG Graphic -->
+                        <div class="my-8 relative z-10">
+                            <svg viewBox="0 0 400 160" class="w-full h-auto drop-shadow-2xl">
+                                <!-- Outer Bowl -->
+                                <ellipse cx="200" cy="95" rx="185" ry="55" fill="#1E293B" stroke="#9C824A" stroke-width="3"/>
+                                <ellipse cx="200" cy="88" rx="165" ry="46" fill="#EF0107"/>
+                                <!-- Roof Structure -->
+                                <path d="M35 88 C35 55, 365 55, 365 88 C365 65, 35 65, 35 88 Z" fill="#FFFFFF" opacity="0.9"/>
+                                <!-- Pitch -->
+                                <ellipse cx="200" cy="92" rx="115" ry="28" fill="#15803D" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <line x1="200" y1="64" x2="200" y2="120" stroke="#FFFFFF" stroke-width="1.2"/>
+                                <circle cx="200" cy="92" r="14" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+                                <!-- Stadium Banners -->
+                                <text x="200" y="45" font-family="Oswald, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">EMIRATES STADIUM • LONDON</text>
+                            </svg>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15 relative z-10">
+                            <div>
+                                <div class="font-display text-2xl font-bold text-white">60,704</div>
+                                <div class="text-xs text-slate-300">ความจุที่นั่ง</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-2xl font-bold text-arsenal-lightGold">2006</div>
+                                <div class="text-xs text-slate-300">ปีที่เปิดใช้งาน</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-2xl font-bold text-white">105×68m</div>
+                                <div class="text-xs text-slate-300">ขนาดพื้นสนามหญ้า</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stadium Details & Tour Booking CTA -->
+                    <div class="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-arsenal-deepNavy mb-4">สัมผัสประสบการณ์ระดับโลกที่ลอนดอนเหนือ</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            เอมิเรตส์ สเตเดียม (Ashburton Grove) ไม่ใช่เพียงแค่สนามฟุตบอล แต่เป็นศูนย์รวมจิตวิญญาณของแฟนบอลเดอะ กันเนอร์ส ทั่วโลก รายล้อมด้วยรูปปั้นตำนานสโมสรอย่าง เธียร์รี อองรี, เดนนิส เบิร์กแคมป์, อาร์แซน เวนเกอร์ และ โทนี อดัมส์
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-arsenal-red/10 text-arsenal-red flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-door-open"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-arsenal-deepNavy text-sm">ห้องแต่งตัวนักเตะ & อุโมงค์ทางเดิน</h4>
+                                    <p class="text-xs text-slate-500">เดินตามรอยเท้าซูเปอร์สตาร์จากห้องแต่งตัวทีมเหย้าสู่ขอบสนามจริง</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-arsenal-navy/10 text-arsenal-navy flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-landmark"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-arsenal-deepNavy text-sm">พิพิธภัณฑ์สโมสร (The Arsenal Museum)</h4>
+                                    <p class="text-xs text-slate-500">ชมถ้วยรางวัลจริง รองเท้าสตั๊ดประวัติศาสตร์ และเรื่องราวตั้งแต่ปี 1886</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-arsenal-gold/15 text-arsenal-gold flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-arsenal-deepNavy text-sm">The Armoury Flagship Store</h4>
+                                    <p class="text-xs text-slate-500">ช็อปเสื้อแข่งขันชุดเหย้า-เยือน พร้อมบริการสกรีนชื่อและเบอร์แท้</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button onclick="openTourModal()" class="px-6 py-3.5 rounded-xl bg-arsenal-red hover:bg-arsenal-crimson text-white font-semibold text-sm shadow-lg shadow-arsenal-red/25 transition flex items-center justify-center">
+                                <i class="fa-solid fa-ticket mr-2"></i> จองแพ็กเกจทัวร์สนาม
+                            </button>
+                            <a href="#home" class="px-6 py-3.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium text-sm transition flex items-center justify-center">
+                                <i class="fa-solid fa-arrow-up mr-2"></i> กลับสู่ด้านบน
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="bg-arsenal-deepNavy text-slate-300 border-t border-white/10 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-lg bg-arsenal-red flex items-center justify-center text-white font-display font-bold text-xl">A</div>
+                        <span class="font-display text-2xl font-bold text-white tracking-wider">ARSENAL FOOTBALL CLUB</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        เว็บไซต์แฟนคลับและข้อมูลสโมสรฟุตบอลอาร์เซนอล ออกแบบเพื่อถ่ายทอดความภาคภูมิใจ ประวัติศาสตร์ และความเคลื่อนไหวของทัพปืนใหญ่แห่งลอนดอนเหนือ
+                    </p>
+                    <div class="flex space-x-3 pt-2">
+                        <a href="#home" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/5 hover:bg-arsenal-red text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#home" aria-label="X Twitter" class="w-10 h-10 rounded-full bg-white/5 hover:bg-arsenal-red text-white flex items-center justify-center transition"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#home" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/5 hover:bg-arsenal-red text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#home" aria-label="YouTube" class="w-10 h-10 rounded-full bg-white/5 hover:bg-arsenal-red text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">เมนูลัด (Quick Links)</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-arsenal-red transition">หน้าแรก (Home)</a></li>
+                        <li><a href="#history" class="hover:text-arsenal-red transition">ประวัติสโมสร (History)</a></li>
+                        <li><a href="#squad" class="hover:text-arsenal-red transition">ขุมกำลังนักเตะ (Squad)</a></li>
+                        <li><a href="#fixtures" class="hover:text-arsenal-red transition">โปรแกรมแข่งขัน (Fixtures)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">ข้อมูลสโมสร (Club Info)</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><i class="fa-solid fa-location-dot text-arsenal-red mr-2"></i>Highbury House, 75 Drayton Park, London N5 1BU</li>
+                        <li><i class="fa-solid fa-shield text-arsenal-lightGold mr-2"></i>Victoria Concordia Crescit</li>
+                        <li><a href="#stadium" class="text-white hover:text-arsenal-red transition inline-block mt-1">เยี่ยมชมสนามเอมิเรตส์ →</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+                <p>© 2026 Arsenal FC Fan Experience. ออกแบบและพัฒนาด้วยมาตรฐาน UX/UI สมัยใหม่</p>
+                <p class="text-arsenal-lightGold font-medium">Once a Gunner, Always a Gunner.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: PLAYER DETAIL MODAL ==================== -->
+    <div id="player-modal" class="modal-backdrop fixed inset-0 z-50 bg-arsenal-deepNavy/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-content bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 relative">
+            <!-- Modal Header Banner -->
+            <div class="bg-gradient-to-r from-arsenal-red to-arsenal-darkRed p-6 sm:p-8 text-white relative">
+                <button onclick="closePlayerModal()" aria-label="ปิดหน้าต่าง" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/20 hover:bg-black/40 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="flex items-center space-x-4">
+                    <div id="modal-player-number" class="font-display text-5xl sm:text-6xl font-bold text-white/90 leading-none">#7</div>
+                    <div>
+                        <span id="modal-player-pos" class="px-2.5 py-0.5 rounded-md bg-arsenal-navy text-white text-xs font-bold uppercase tracking-wider">FWD</span>
+                        <h3 id="modal-player-name" class="font-display text-2xl sm:text-3xl font-bold uppercase mt-1">Bukayo Saka</h3>
+                        <p id="modal-player-nation" class="text-xs text-white/80 mt-0.5"><i class="fa-solid fa-flag mr-1"></i> อังกฤษ (England)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">ข้อมูลและสไตล์การเล่น</h4>
+                    <p id="modal-player-bio" class="text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-center">
+                    <div>
+                        <div id="modal-stat-1-val" class="font-display text-2xl font-bold text-arsenal-deepNavy">240+</div>
+                        <div id="modal-stat-1-lbl" class="text-[11px] text-slate-500">นัดที่ลงสนาม</div>
+                    </div>
+                    <div class="border-x border-slate-200">
+                        <div id="modal-stat-2-val" class="font-display text-2xl font-bold text-arsenal-red">68</div>
+                        <div id="modal-stat-2-lbl" class="text-[11px] text-slate-500">ประตูรวม</div>
+                    </div>
+                    <div>
+                        <div id="modal-stat-3-val" class="font-display text-2xl font-bold text-arsenal-gold">62</div>
+                        <div id="modal-stat-3-lbl" class="text-[11px] text-slate-500">แอสซิสต์</div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="closePlayerModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-arsenal-deepNavy hover:bg-arsenal-navy text-white text-sm font-semibold transition">
+                        ปิดหน้าต่าง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: STADIUM TOUR BOOKING MODAL ==================== -->
+    <div id="tour-modal" class="modal-backdrop fixed inset-0 z-50 bg-arsenal-deepNavy/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-content bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-arsenal-deepNavy p-6 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest text-arsenal-lightGold font-bold">Emirates Stadium Experience</span>
+                    <h3 class="font-display text-2xl font-bold uppercase mt-0.5">จองทัวร์สนามเอมิเรตส์</h3>
+                </div>
+                <button onclick="closeTourModal()" aria-label="ปิดหน้าต่าง" class="w-8 h-8 rounded-full bg-white/10 hover:bg-arsenal-red text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="tour-form" onsubmit="submitTourBooking(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ-นามสกุล ผู้จอง</label>
+                    <input type="text" required placeholder="เช่น สมชาย รักปืนใหญ่" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-arsenal-red">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่เข้าชม</label>
+                        <input type="date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-arsenal-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">จำนวนผู้เข้าชม</label>
+                        <select class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-arsenal-red">
+                            <option value="1">1 ท่าน (£30)</option>
+                            <option value="2">2 ท่าน (£60)</option>
+                            <option value="4">ครอบครัว 4 ท่าน (£100)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ประเภทแพ็กเกจ</label>
+                    <select class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-arsenal-red">
+                        <option>Self-Guided Audio Tour + Museum</option>
+                        <option>Legends Tour (นำชมโดยอดีตนักเตะอาร์เซนอล)</option>
+                        <option>VIP Matchday Behind-the-Scenes</option>
+                    </select>
+                </div>
+
+                <!-- Feedback Message Box (Replaces alert) -->
+                <div id="tour-success-msg" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+                    <i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> บันทึกคำขอจองทัวร์สนามเอมิเรตส์เรียบร้อยแล้ว! ข้อมูลยืนยันถูกส่งไปยังระบบจำลองของคุณ
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeTourModal()" class="flex-1 py-3 rounded-xl border border-slate-300 text-slate-600 text-sm font-semibold hover:bg-slate-50 transition">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-arsenal-red hover:bg-arsenal-crimson text-white text-sm font-semibold shadow-lg shadow-arsenal-red/25 transition">
+                        ยืนยันการจอง
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        // 1. First Team Squad Data
+        const squadData = [
+            {
+                number: 7,
+                name: "Bukayo Saka",
+                position: "FWD",
+                posLabel: "ปีกขวา / กองหน้า",
+                nation: "อังกฤษ (England)",
+                bio: "ผลผลิตจากอะคาเดมี Hale End ที่ก้าวขึ้นมาเป็นหัวใจสำคัญในเกมรุกของอาร์เซนอลและทีมชาติอังกฤษ โดดเด่นด้วยความเร็ว การเลี้ยงบอล และความเฉียบคมในการทำประตูและแอสซิสต์",
+                stats: [
+                    { label: "นัดที่ลงสนาม", value: "245+" },
+                    { label: "ประตูรวม", value: "71" },
+                    { label: "แอสซิสต์", value: "66" }
+                ]
+            },
+            {
+                number: 8,
+                name: "Martin Ødegaard",
+                position: "MID",
+                posLabel: "กองกลางตัวรุก (กัปตันทีม)",
+                nation: "นอร์เวย์ (Norway)",
+                bio: "กัปตันทีมจอมทัพผู้ควบคุมจังหวะเกมรุกของอาร์เซนอล มีวิสัยทัศน์การจ่ายบอลระดับอัจฉริยะ การเพรสซิ่งแดนบนที่ไม่รู้จักเหน็ดเหนื่อย และลูกยิงไกลแถวสองที่อันตราย",
+                stats: [
+                    { label: "นัดที่ลงสนาม", value: "165+" },
+                    { label: "ประตูรวม", value: "38" },
+                    { label: "แอสซิสต์", value: "30" }
+                ]
+            },
+            {
+                number: 41,
+                name: "Declan Rice",
+                position: "MID",
+                posLabel: "กองกลางตัวรับ / Box-to-Box",
+                nation: "อังกฤษ (England)",
+                bio: "ห้องเครื่องระดับเวิลด์คลาสที่เข้ามาเปลี่ยนโฉมแดนกลางของทัพปืนใหญ่ แข็งแกร่งในการตัดเกม อ่านเกมขาด และสามารถเติมขึ้นไปทำประตูสำคัญในช่วงเวลาชี้เป็นชี้ตาย",
+                stats: [
+                    { label: "นัดที่ลงสนาม", value: "75+" },
+                    { label: "ประตูรวม", value: "11" },
+                    { label: "ความแม่นยำส่งบอล", value: "92%" }
+                ]
+            },
+            {
+                number: 2,
+                name: "William Saliba",
+                position: "DEF",
+                posLabel: "เซ็นเตอร์แบ็ก",
+                nation: "ฝรั่งเศส (France)",
+                bio: "ปราการหลังระดับท็อปของพรีเมียร์ลีก เจ้าของฉายา 'Rolls-Royce' แห่งแนวรับ โดดเด่นด้วยความนิ่งเกินวัย ความเร็วในการดวลตัวต่อตัว และการออกบอลจากแดนหลัง",
+                stats: [
+                    { label: "นัดที่ลงสนาม", value: "105+" },
+                    { label: "คลีนชีต", value: "46" },
+                    { label: "ชนะดวลตัวต่อตัว", value: "71%" }
+                ]
+            },
+            {
+                number: 6,
+                name: "Gabriel Magalhães",
+                position: "DEF",
+                posLabel: "เซ็นเตอร์แบ็ก",
+                nation: "บราซิล (Brazil)",
+                bio: "คู่หูสุดแกร่งของซาลิบา ดุดันในลูกกลางอากาศและเป็นอาวุธเด็ดในลูกตั้งเตะของอาร์เซนอล สามารถทำประตูสำคัญจากลูกเตะมุมได้บ่อยครั้ง",
+                stats: [
+                    { label: "นัดที่ลงสนาม", value: "185+" },
+                    { label: "ประตูรวม", value: "18" },
+                    { label: "คลีนชีต", value: "68" }
+                ]
+            },
+            {
+                number: 22,
+                name: "David Raya",
+                position: "GK",
+                posLabel: "ผู้รักษาประตู",
+                nation: "สเปน (Spain)",
+                bio: "ผู้รักษาประตูเจ้าของรางวัลถุงมือทองคำ (Golden Glove) พรีเมียร์ลีก โดดเด่นเรื่องปฏิกิริยาเซฟลูกยาก การออกมาตัดบอลกลางอากาศ และการใช้เท้าเปิดเกมรุกที่แม่นยำ",
+                stats: [
+                    { label: "นัดที่ลงสนาม", value: "65+" },
+                    { label: "คลีนชีต", value: "30" },
+                    { label: "รางวัล Golden Glove", value: "1 สมัย" }
+                ]
+            },
+            {
+                number: 29,
+                name: "Kai Havertz",
+                position: "FWD",
+                posLabel: "กองหน้า / กองกลางตัวรุก",
+                nation: "เยอรมนี (Germany)",
+                bio: "นักเตะสารพัดประโยชน์ที่มีทั้งเทคนิคและความแข็งแกร่งในการเก็บบอลแดนหน้า เคลื่อนที่หาพื้นที่ได้อย่างชาญฉลาดและช่วยทีมทั้งเกมรุกและเกมรับ",
+                stats: [
+                    { label: "นัดที่ลงสนาม", value: "70+" },
+                    { label: "ประตูรวม", value: "23" },
+                    { label: "แอสซิสต์", value: "10" }
+                ]
+            },
+            {
+                number: 12,
+                name: "Jurriën Timber",
+                position: "DEF",
+                posLabel: "ฟูลแบ็ก / กองหลังสารพัดประโยชน์",
+                nation: "เนเธอร์แลนด์ (Netherlands)",
+                bio: "กองหลังยุคใหม่ที่เล่นได้ทั้งแบ็กซ้าย แบ็กขวา และเซ็นเตอร์แบ็ก โดดเด่นในการหุบเข้ามาเล่นเป็น Inverted Fullback ครองบอลเหนียวแน่นและแย่งบอลได้อย่างดุดัน",
+                stats: [
+                    { label: "ความคล่องตัว", value: "95%" },
+                    { label: "ชนะการปะทะ", value: "69%" },
+                    { label: "ตำแหน่งที่เล่นได้", value: "4 ตำแหน่ง" }
+                ]
+            }
+        ];
+
+        // 2. Match Center Data
+        const matchesData = {
+            upcoming: [
+                {
+                    competition: "Premier League",
+                    date: "อาทิตย์ 22 พ.ย. 2026 • 23:30 น.",
+                    home: "Arsenal",
+                    away: "Manchester City",
+                    venue: "Emirates Stadium (เหย้า)",
+                    badgeColor: "bg-arsenal-red"
+                },
+                {
+                    competition: "UEFA Champions League",
+                    date: "พุธ 25 พ.ย. 2026 • 03:00 น.",
+                    home: "Inter Milan",
+                    away: "Arsenal",
+                    venue: "San Siro (เยือน)",
+                    badgeColor: "bg-arsenal-navy"
+                },
+                {
+                    competition: "Premier League",
+                    date: "เสาร์ 28 พ.ย. 2026 • 22:00 น.",
+                    home: "Arsenal",
+                    away: "Tottenham Hotspur",
+                    venue: "Emirates Stadium • North London Derby",
+                    badgeColor: "bg-arsenal-red"
+                }
+            ],
+            results: [
+                {
+                    competition: "Premier League",
+                    date: "เสาร์ 7 พ.ย. 2026",
+                    home: "Arsenal",
+                    score: "3 - 1",
+                    away: "Liverpool",
+                    status: "WIN",
+                    venue: "Emirates Stadium"
+                },
+                {
+                    competition: "UEFA Champions League",
+                    date: "อังคาร 3 พ.ย. 2026",
+                    home: "Arsenal",
+                    score: "2 - 0",
+                    away: "PSG",
+                    status: "WIN",
+                    venue: "Emirates Stadium"
+                },
+                {
+                    competition: "Premier League",
+                    date: "เสาร์ 31 ต.ค. 2026",
+                    home: "Newcastle United",
+                    score: "1 - 2",
+                    away: "Arsenal",
+                    status: "WIN",
+                    venue: "St James' Park"
+                }
+            ]
+        };
+
+        // Render Squad Cards
+        function renderSquad(filter = "ALL") {
+            const grid = document.getElementById("players-grid");
+            const filtered = filter === "ALL" 
+                ? squadData 
+                : squadData.filter(p => p.position === filter);
+
+            grid.innerHTML = filtered.map((player, idx) => {
+                // Find original index in squadData for modal lookup
+                const originalIndex = squadData.findIndex(item => item.number === player.number);
+                return `
+                <div onclick="openPlayerModal(${originalIndex})" class="player-card cursor-pointer bg-white rounded-3xl p-6 border border-slate-200/90 relative overflow-hidden group">
+                    <!-- Giant Jersey Number Watermark -->
+                    <div class="player-number font-display text-7xl font-bold text-slate-200/70 absolute -right-2 -top-2 select-none transition-all duration-300">
+                        ${player.number}
+                    </div>
+
+                    <div class="relative z-10">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-arsenal-deepNavy text-white font-display text-xs font-bold tracking-wider">
+                                #${player.number}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-arsenal-red/10 text-arsenal-red text-xs font-bold">
+                                ${player.position}
+                            </span>
+                        </div>
+
+                        <!-- Stylized Jersey Avatar -->
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-arsenal-red to-arsenal-darkRed text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-105 transition">
+                            <i class="fa-solid fa-shirt text-2xl"></i>
+                        </div>
+
+                        <h3 class="font-display text-2xl font-bold text-arsenal-deepNavy uppercase tracking-tight group-hover:text-arsenal-red transition">
+                            ${player.name}
+                        </h3>
+                        <p class="text-xs font-medium text-slate-500 mt-0.5">${player.posLabel}</p>
+                        <p class="text-xs text-slate-400 mt-2"><i class="fa-solid fa-globe mr-1 text-arsenal-gold"></i> ${player.nation}</p>
+
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-arsenal-navy group-hover:text-arsenal-red transition">
+                            <span>ดูสถิติและข้อมูล</span>
+                            <i class="fa-solid fa-chevron-right transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join("");
+        }
+
+        // Filter Button Click Handler
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.classList.remove("bg-arsenal-red", "text-white", "font-semibold");
+                    b.classList.add("text-slate-600", "hover:bg-slate-100", "font-medium");
+                });
+                btn.classList.add("bg-arsenal-red", "text-white", "font-semibold");
+                btn.classList.remove("text-slate-600", "hover:bg-slate-100", "font-medium");
+                renderSquad(btn.dataset.filter);
+            });
+        });
+
+        // Render Fixtures / Results
+        function switchMatchTab(type) {
+            const tabUpcoming = document.getElementById("tab-upcoming");
+            const tabResults = document.getElementById("tab-results");
+            const container = document.getElementById("matches-container");
+
+            if (type === "upcoming") {
+                tabUpcoming.className = "px-6 py-2.5 rounded-xl text-sm font-semibold bg-arsenal-navy text-white shadow transition";
+                tabResults.className = "px-6 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-arsenal-deepNavy transition";
+
+                container.innerHTML = matchesData.upcoming.map(m => `
+                    <div class="bg-slate-50 hover:bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 hover:shadow-lg transition flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center space-x-3 w-full md:w-1/3">
+                            <span class="px-3 py-1 rounded-lg ${m.badgeColor} text-white text-[11px] font-bold uppercase tracking-wider shrink-0">
+                                ${m.competition}
+                            </span>
+                            <span class="text-xs text-slate-500 font-medium">${m.date}</span>
+                        </div>
+
+                        <div class="flex items-center justify-center space-x-4 w-full md:w-1/3 text-center">
+                            <span class="font-display text-lg sm:text-xl font-bold ${m.home === 'Arsenal' ? 'text-arsenal-red' : 'text-arsenal-deepNavy'} flex-1 text-right">${m.home}</span>
+                            <span class="px-3 py-1 rounded-lg bg-arsenal-deepNavy text-white font-display text-sm font-bold">VS</span>
+                            <span class="font-display text-lg sm:text-xl font-bold ${m.away === 'Arsenal' ? 'text-arsenal-red' : 'text-arsenal-deepNavy'} flex-1 text-left">${m.away}</span>
+                        </div>
+
+                        <div class="text-xs text-slate-500 w-full md:w-1/3 text-center md:text-right">
+                            <i class="fa-solid fa-location-dot text-arsenal-red mr-1"></i> ${m.venue}
+                        </div>
+                    </div>
+                `).join("");
+            } else {
+                tabResults.className = "px-6 py-2.5 rounded-xl text-sm font-semibold bg-arsenal-navy text-white shadow transition";
+                tabUpcoming.className = "px-6 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-arsenal-deepNavy transition";
+
+                container.innerHTML = matchesData.results.map(m => `
+                    <div class="bg-slate-50 hover:bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 hover:shadow-lg transition flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center space-x-3 w-full md:w-1/3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold uppercase">
+                                ${m.status}
+                            </span>
+                            <div>
+                                <div class="text-xs font-bold text-arsenal-deepNavy">${m.competition}</div>
+                                <div class="text-[11px] text-slate-400">${m.date}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center space-x-4 w-full md:w-1/3 text-center">
+                            <span class="font-display text-lg sm:text-xl font-bold ${m.home === 'Arsenal' ? 'text-arsenal-red' : 'text-arsenal-deepNavy'} flex-1 text-right">${m.home}</span>
+                            <span class="px-4 py-1.5 rounded-xl bg-arsenal-deepNavy text-arsenal-lightGold font-display text-lg font-bold tracking-wider">${m.score}</span>
+                            <span class="font-display text-lg sm:text-xl font-bold ${m.away === 'Arsenal' ? 'text-arsenal-red' : 'text-arsenal-deepNavy'} flex-1 text-left">${m.away}</span>
+                        </div>
+
+                        <div class="text-xs text-slate-500 w-full md:w-1/3 text-center md:text-right">
+                            <i class="fa-solid fa-stadium text-slate-400 mr-1"></i> ${m.venue}
+                        </div>
+                    </div>
+                `).join("");
+            }
+        }
+
+        // Player Modal Functions
+        function openPlayerModal(index) {
+            const p = squadData[index];
+            if (!p) return;
+            document.getElementById("modal-player-number").textContent = `#${p.number}`;
+            document.getElementById("modal-player-pos").textContent = `${p.position} • ${p.posLabel}`;
+            document.getElementById("modal-player-name").textContent = p.name;
+            document.getElementById("modal-player-nation").innerHTML = `<i class="fa-solid fa-flag mr-1.5"></i> ${p.nation}`;
+            document.getElementById("modal-player-bio").textContent = p.bio;
+
+            document.getElementById("modal-stat-1-val").textContent = p.stats[0].value;
+            document.getElementById("modal-stat-1-lbl").textContent = p.stats[0].label;
+            document.getElementById("modal-stat-2-val").textContent = p.stats[1].value;
+            document.getElementById("modal-stat-2-lbl").textContent = p.stats[1].label;
+            document.getElementById("modal-stat-3-val").textContent = p.stats[2].value;
+            document.getElementById("modal-stat-3-lbl").textContent = p.stats[2].label;
+
+            document.getElementById("player-modal").classList.add("open");
+        }
+
+        function closePlayerModal() {
+            document.getElementById("player-modal").classList.remove("open");
+        }
+
+        // Stadium Tour Modal Functions
+        function openTourModal() {
+            document.getElementById("tour-success-msg").classList.add("hidden");
+            document.getElementById("tour-modal").classList.add("open");
+        }
+
+        function closeTourModal() {
+            document.getElementById("tour-modal").classList.remove("open");
+        }
+
+        function submitTourBooking(e) {
+            e.preventDefault();
+            document.getElementById("tour-success-msg").classList.remove("hidden");
+            setTimeout(() => {
+                e.target.reset();
+            }, 400);
+        }
+
+        // Close modals on backdrop click
+        window.addEventListener("click", (e) => {
+            if (e.target.id === "player-modal") closePlayerModal();
+            if (e.target.id === "tour-modal") closeTourModal();
+        });
+
+        // Mobile Navigation Drawer Toggle
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const mobileIcon = document.getElementById("mobile-menu-icon");
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle("hidden");
+            if (mobileMenu.classList.contains("hidden")) {
+                mobileIcon.classList.replace("fa-xmark", "fa-bars");
+            } else {
+                mobileIcon.classList.replace("fa-bars", "fa-xmark");
+            }
+        }
+
+        mobileBtn.addEventListener("click", toggleMobileMenu);
+        document.querySelectorAll(".mobile-nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                if (!mobileMenu.classList.contains("hidden")) toggleMobileMenu();
+            });
+        });
+
+        // Active Navigation Highlight on Scroll (ScrollSpy)
+        const sections = document.querySelectorAll("section[id]");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 130;
+                const sectionHeight = section.offsetHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("data-section") === current) {
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        // Initialize Page Content
+        document.addEventListener("DOMContentLoaded", () => {
+            renderSquad("ALL");
+            switchMatchTab("upcoming");
+        });
+    </script>
+</body>
+</html>
